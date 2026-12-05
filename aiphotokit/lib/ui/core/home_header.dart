@@ -19,7 +19,6 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: 16,
       title: Image.asset('assets/logo.png', height: 25),
       actions: [
-        const CreditBalanceButton(),
         TextButton.icon(
           style: TextButton.styleFrom(
             foregroundColor: color,
@@ -31,6 +30,7 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
           ),
           label: Text(showResults ? 'Results' : 'Home'),
         ),
+        const CreditBalanceButton(),
         IconButton(
           tooltip: 'Settings',
           color: color,

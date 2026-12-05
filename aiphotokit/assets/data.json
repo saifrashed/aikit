@@ -1,9 +1,9 @@
 {
   "activeTheme": null,
   "defaultPalette": {
-    "primary": "#D89C4C",
-    "secondary": "#946B35",
-    "accent": "#F2C583",
+    "primary": "#FFD60A",
+    "secondary": "#B89B0A",
+    "accent": "#FFE55C",
     "background": "#151315",
     "card": "#252125",
     "text": "#FFFFFF"
@@ -482,7 +482,7 @@
       "cards": [
         {
           "id": "hearts_in_the_background",
-          "title": "Hearts in the background",
+          "title": "Hearts background",
           "image": "assets/themes/valentines-day/1-hearts-in-background.jpeg",
           "prompt": "hearts in the background"
         },

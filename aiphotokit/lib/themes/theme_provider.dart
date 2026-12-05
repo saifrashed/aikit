@@ -107,17 +107,27 @@ class ThemeProvider extends ChangeNotifier {
   ThemeData themeDataFor(ThemeModel theme) => _buildThemeData(theme.palette);
 
   ThemeData _buildThemeData(ThemePalette palette) {
+    final onPrimary =
+        ThemeData.estimateBrightnessForColor(palette.primary) ==
+                Brightness.light
+            ? Colors.black
+            : Colors.white;
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    );
     final scheme = ColorScheme.dark(
       primary: palette.primary,
       secondary: palette.secondary,
       surface: palette.card,
-      onPrimary: palette.text,
+      onPrimary: onPrimary,
       onSecondary: palette.text,
       onSurface: palette.text,
     );
     return ThemeData(
       brightness: Brightness.dark,
       colorScheme: scheme,
+      // System font: SF Pro on iOS.
+      fontFamily: '.SF Pro Text',
       scaffoldBackgroundColor: palette.background,
       appBarTheme: AppBarTheme(
         systemOverlayStyle: SystemUiOverlayStyle.light,
@@ -132,12 +142,24 @@ class ThemeProvider extends ChangeNotifier {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: palette.primary,
-          foregroundColor: palette.text,
+          foregroundColor: onPrimary,
+          elevation: 0,
+          shape: buttonShape,
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: palette.primary,
+          foregroundColor: onPrimary,
+          shape: buttonShape,
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: palette.primary,
-        foregroundColor: palette.text,
+        foregroundColor: onPrimary,
+        shape: buttonShape,
       ),
       extensions: [AppColors(accent: palette.accent, card: palette.card)],
     );

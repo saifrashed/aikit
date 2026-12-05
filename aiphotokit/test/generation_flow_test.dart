@@ -35,6 +35,12 @@ void main() {
         });
   });
 
+  Future<File> photo() async {
+    final directory = await Directory.systemTemp.createTemp('aikit-test-');
+    addTearDown(() => directory.delete(recursive: true));
+    return File('${directory.path}/photo.png')..writeAsBytesSync([1, 2, 3]);
+  }
+
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
@@ -50,9 +56,12 @@ void main() {
           return http.Response('{"url":"https://example.test/one.png"}', 200);
         }),
       );
-      final model = ComposeViewmodel(imageService: service, themes: []);
+      final model = ComposeViewmodel(imageService: service);
 
-      expect(await model.submit('prompt', themeId: 't', styleId: 's'), isTrue);
+      expect(
+        await model.submit('prompt', await photo(), themeId: 't', styleId: 's'),
+        isTrue,
+      );
       expect(balanceChecks, 0);
       expect(requests, hasLength(1));
       expect(await service.isFreeAvailable(), isFalse);
@@ -62,7 +71,7 @@ void main() {
       expect(result.styleId, 's');
 
       await expectLater(
-        service.generate('again', isFree: true),
+        service.edit(await photo(), 'again', isFree: true),
         throwsStateError,
       );
       expect(requests, hasLength(1));
@@ -74,7 +83,7 @@ void main() {
       client: MockClient((request) async => http.Response('failed', 500)),
     );
     await expectLater(
-      service.generate('prompt', isFree: true),
+      service.edit(await photo(), 'prompt', isFree: true),
       throwsStateError,
     );
     expect(await service.isFreeAvailable(), isTrue);
@@ -103,8 +112,8 @@ void main() {
           return http.Response('{"url":"https://example.test/edit.png"}', 200);
         }),
       );
-      final model = ComposeViewmodel(imageService: service, themes: []);
-      expect(await model.submit('prompt', file: file), isTrue);
+      final model = ComposeViewmodel(imageService: service);
+      expect(await model.submit('prompt', file), isTrue);
       expect(requests, 1);
       expect(balanceChecks, 0);
       expect(await ImageService().isFreeAvailable(), isFalse);
@@ -120,7 +129,7 @@ void main() {
         customerId: () async => 'test-user',
         client: MockClient((request) async {
           requests.add(request);
-          if (request.url.path == '/api/image/create') {
+          if (request.url.path == '/api/image/edit') {
             return http.Response(
               '{"url":"https://example.test/paid.png"}',
               200,
@@ -129,11 +138,11 @@ void main() {
           return http.Response('{}', 200);
         }),
       );
-      final model = ComposeViewmodel(imageService: service, themes: []);
-      expect(await model.submit('prompt'), isFalse);
+      final model = ComposeViewmodel(imageService: service);
+      expect(await model.submit('prompt', await photo()), isFalse);
       expect(requests, isEmpty);
       balance = 2;
-      expect(await model.submit('prompt'), isTrue);
+      expect(await model.submit('prompt', await photo()), isTrue);
       expect(balanceChecks, 2);
       expect(requests, hasLength(2));
       expect((jsonDecode(requests.last.body) as Map)['adjustments'], {
@@ -152,7 +161,7 @@ void main() {
         customerId: () async => 'test-user',
         client: MockClient(
           (request) async =>
-              request.url.path == '/api/image/create'
+              request.url.path == '/api/image/edit'
                   ? http.Response(
                     '{"url":"https://example.test/paid.png"}',
                     200,
@@ -160,9 +169,9 @@ void main() {
                   : http.Response('failed', 500),
         ),
       );
-      final model = ComposeViewmodel(imageService: service, themes: []);
+      final model = ComposeViewmodel(imageService: service);
       await expectLater(
-        model.submit('prompt'),
+        model.submit('prompt', await photo()),
         throwsA(isA<CreditDeductionException>()),
       );
       expect(

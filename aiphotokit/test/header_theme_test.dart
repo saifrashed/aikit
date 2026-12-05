@@ -79,7 +79,7 @@ void main() {
       final credit = tester.getRect(find.byType(CreditBalanceButton));
       final toggleRect = tester.getRect(find.text(toggle));
       expect(logo.left, lessThan(credit.left));
-      expect(credit.right, lessThanOrEqualTo(toggleRect.left));
+      expect(toggleRect.right, lessThanOrEqualTo(credit.left));
       final creditButton = tester.widget<TextButton>(
         find.descendant(
           of: find.byType(CreditBalanceButton),
@@ -108,9 +108,17 @@ void main() {
       Theme.of(homeContext).colorScheme.primary,
       themes.defaultPalette.primary,
     );
-    await tester.tap(find.text('Hearts in the background'));
+    await tester.tap(find.text('Hearts background'));
     await tester.pumpAndSettle();
     final composeContext = tester.element(find.byType(ComposeScreen));
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Hearts background'),
+      ),
+      findsOneWidget,
+    );
+    expect(themes.defaultPalette.primary, const Color(0xFFFFD60A));
     final valentine = themes.themes.firstWhere(
       (theme) => theme.id == 'valentines-day',
     );
@@ -145,7 +153,7 @@ void main() {
       ).colorScheme.primary,
       themes.defaultPalette.primary,
     );
-    await tester.tap(find.text('Hearts in the background'));
+    await tester.tap(find.text('Hearts background'));
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();

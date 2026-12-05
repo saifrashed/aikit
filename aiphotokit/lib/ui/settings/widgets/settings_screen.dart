@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:aiphotokit/ui/core/fonts.dart';
 import 'package:aiphotokit/ui/core/snackbar.dart';
 import 'package:aiphotokit/ui/settings/view_models/settings_viewmodel.dart';
@@ -88,12 +87,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Center(
               child: Text(
                 'AIPhotoKit 1.0.0',
-                style: GoogleFonts.faustina(
-                  textStyle: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.white.withValues(alpha: 0.5),
-                  ),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.white.withValues(alpha: 0.5),
                 ),
               ),
             ),

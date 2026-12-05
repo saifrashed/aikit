@@ -68,9 +68,7 @@ void main() {
     expect(find.text('Save'), findsOneWidget);
     expect(find.text('Generate'), findsNothing);
     await tester.pumpAndSettle();
-    expect(selected, style);
-    expect(themes.activeTheme, theme);
-    expect(find.text('Upload'), findsOneWidget);
+    expect(selected, isNull);
   });
 
   testWidgets('legacy results do not offer a same-style action', (

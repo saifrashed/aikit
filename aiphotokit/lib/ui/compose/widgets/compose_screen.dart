@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aiphotokit/ui/compose/view_model/compose_viewmodel.dart';
-import 'package:aiphotokit/data/theme_model.dart';
 import 'package:aiphotokit/themes/theme_provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -28,33 +27,17 @@ class ComposeScreenState extends State<ComposeScreen> {
 
   final ImagePicker _picker = ImagePicker();
 
-  ThemeModel? selectedTheme;
   XFile? _selectedImage;
   Timer? _loadingMessageTimer;
   int _loadingMessageIndex = 0;
 
-  late final TextEditingController _promptController;
-
   @override
   void initState() {
     super.initState();
-    _promptController = TextEditingController(text: viewModel.customPrompt);
-
-    viewModel.addListener(_updateControllerFromViewModel);
-
-    _promptController.addListener(() {
-      viewModel.customPrompt = _promptController.text;
-    });
+    viewModel.addListener(_updateLoadingTimer);
   }
 
-  void _updateControllerFromViewModel() {
-    final newText = viewModel.customPrompt ?? '';
-    if (_promptController.text != newText) {
-      _promptController.text = newText;
-      _promptController.selection = TextSelection.fromPosition(
-        TextPosition(offset: newText.length),
-      );
-    }
+  void _updateLoadingTimer() {
     if (viewModel.isLoading && _loadingMessageTimer == null) {
       _loadingMessageIndex = 0;
       _loadingMessageTimer = Timer.periodic(const Duration(seconds: 3), (_) {
@@ -96,14 +79,14 @@ class ComposeScreenState extends State<ComposeScreen> {
     await viewModel.getBalance();
   }
 
-  Future<void> _submit(String prompt, bool usesStyle) async {
+  Future<void> _submit(String prompt, File file) async {
     final theme = viewModel.theme;
     try {
       final generated = await viewModel.submit(
         prompt,
-        file: _selectedImage == null ? null : File(_selectedImage!.path),
-        themeId: usesStyle ? theme?.id : null,
-        styleId: usesStyle ? viewModel.selectedStyle?.id : null,
+        file,
+        themeId: theme?.id,
+        styleId: viewModel.selectedStyle?.id,
       );
       if (!mounted) return;
       if (generated) {
@@ -119,9 +102,8 @@ class ComposeScreenState extends State<ComposeScreen> {
 
   @override
   void dispose() {
-    viewModel.removeListener(_updateControllerFromViewModel);
+    viewModel.removeListener(_updateLoadingTimer);
     _loadingMessageTimer?.cancel();
-    _promptController.dispose();
     super.dispose();
   }
 
@@ -130,30 +112,27 @@ class ComposeScreenState extends State<ComposeScreen> {
     return ListenableBuilder(
       listenable: viewModel,
       builder: (context, _) {
-        final bool hasCustomPrompt =
-            (viewModel.customPrompt ?? '').trim().isNotEmpty;
-        final bool showStyleOption = !hasCustomPrompt && _selectedImage != null;
+        final scheme = Theme.of(context).colorScheme;
 
         return PopScope(
           canPop: !viewModel.isLoading,
           child: Scaffold(
             appBar: AppBar(
               centerTitle: true,
+              title: Text(
+                viewModel.selectedStyle?.title ?? '',
+                style: FontStyles.bodyLargeLight.copyWith(
+                  color: scheme.primary,
+                ),
+              ),
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                icon: Icon(Icons.arrow_back, color: scheme.onSurface),
                 onPressed:
                     viewModel.isLoading
                         ? null
                         : () {
-                          if (selectedTheme != null) {
-                            HapticFeedback.mediumImpact();
-                            setState(() {
-                              selectedTheme = null;
-                            });
-                          } else {
-                            HapticFeedback.heavyImpact();
-                            context.go("/");
-                          }
+                          HapticFeedback.heavyImpact();
+                          context.go("/");
                         },
               ),
             ),
@@ -177,7 +156,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   width: double.infinity,
                                   height: 200,
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.1),
+                                    color: scheme.surface,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Column(
@@ -194,7 +173,8 @@ class ComposeScreenState extends State<ComposeScreen> {
                                         style: FontStyles.bodyMediumLight
                                             .copyWith(
                                               fontSize: 14,
-                                              color: Colors.white54,
+                                              color: scheme.onSurface
+                                                  .withValues(alpha: 0.6),
                                             ),
                                       ),
                                     ],
@@ -245,37 +225,6 @@ class ComposeScreenState extends State<ComposeScreen> {
                                 ],
                               ),
                             const SizedBox(height: 20),
-                            if (viewModel.selectedStyle == null ||
-                                hasCustomPrompt)
-                              TextField(
-                                controller: _promptController,
-                                enabled: !viewModel.isLoading,
-                                maxLines: 5,
-                                minLines: 3,
-                                textCapitalization:
-                                    TextCapitalization.sentences,
-                                style: FontStyles.bodyMediumLight.copyWith(
-                                  fontSize: 16,
-                                ),
-                                decoration: InputDecoration(
-                                  hintText:
-                                      _selectedImage == null
-                                          ? "What do you want to create?"
-                                          : "What do you want to change?",
-                                  hintStyle: FontStyles.bodyMediumLight
-                                      .copyWith(
-                                        fontSize: 14,
-                                        color: Colors.white54,
-                                      ),
-                                  filled: true,
-                                  fillColor: Colors.white.withOpacity(0.1),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                    borderSide: BorderSide.none,
-                                  ),
-                                  contentPadding: const EdgeInsets.all(16),
-                                ),
-                              ),
                             const SizedBox(height: 20),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -287,37 +236,13 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   ),
                                 ),
                                 Text(
-                                  '- For best results, use high-quality images matching the style.',
-                                  style: FontStyles.bodyMediumLight.copyWith(
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                Text(
-                                  '- Ensure faces are clearly visible.',
-                                  style: FontStyles.bodyMediumLight.copyWith(
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                Text(
                                   '- Safety filters may block generations. Retry if this seems incorrect.',
                                   style: FontStyles.bodyMediumLight.copyWith(
                                     fontSize: 12,
                                   ),
                                 ),
                                 Text(
-                                  '- Inappropriate content will be blocked.',
-                                  style: FontStyles.bodyMediumLight.copyWith(
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                Text(
                                   '- You retain commercial rights to your images.',
-                                  style: FontStyles.bodyMediumLight.copyWith(
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                Text(
-                                  '- Images are processed for creation only and not stored.',
                                   style: FontStyles.bodyMediumLight.copyWith(
                                     fontSize: 12,
                                   ),
@@ -343,24 +268,13 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   : () {
                                     HapticFeedback.heavyImpact();
 
-                                    final String prompt =
-                                        (viewModel.customPrompt ?? '')
-                                                .trim()
-                                                .isNotEmpty
-                                            ? viewModel.customPrompt!
-                                            : viewModel.selectedStyle?.prompt ??
-                                                '';
+                                    final prompt =
+                                        viewModel.selectedStyle?.prompt ?? '';
 
-                                    if (prompt.isEmpty) {
-                                      showSnackBar(
-                                        context,
-                                        "Enter a prompt or apply a style",
-                                      );
-                                      return;
-                                    }
+                                    if (prompt.isEmpty) return;
 
-                                    if (viewModel.selectedStyle != null &&
-                                        _selectedImage == null) {
+                                    final image = _selectedImage;
+                                    if (image == null) {
                                       showSnackBar(
                                         context,
                                         'Please upload a photo first',
@@ -368,17 +282,9 @@ class ComposeScreenState extends State<ComposeScreen> {
                                       return;
                                     }
 
-                                    _submit(
-                                      prompt,
-                                      !hasCustomPrompt &&
-                                          viewModel.selectedStyle != null,
-                                    );
+                                    _submit(prompt, File(image.path));
                                   },
                           style: ElevatedButton.styleFrom(
-                            elevation: 8,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
                             padding: EdgeInsets.zero,
                           ),
                           child:
@@ -386,11 +292,11 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   ? Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      const SizedBox(
+                                      SizedBox(
                                         height: 24,
                                         width: 24,
                                         child: CircularProgressIndicator(
-                                          color: Colors.white,
+                                          color: scheme.onPrimary,
                                           strokeWidth: 3,
                                         ),
                                       ),
@@ -409,6 +315,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                                         'assets/generate-icon.png',
                                         height: 32,
                                         width: 32,
+                                        color: scheme.onPrimary,
                                       ),
                                       const SizedBox(width: 12),
                                       Text(

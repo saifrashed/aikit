@@ -47,7 +47,6 @@ GoRouter router() => GoRouter(
             child: ComposeScreen(
               viewModel: ComposeViewmodel(
                 imageService: context.read(),
-                themes: provider.themes,
                 initialStyle: style,
                 theme: theme,
               ),

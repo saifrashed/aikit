@@ -145,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Results'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
-    await tester.tap(find.text('Hearts in the background'));
+    await tester.tap(find.text('Hearts background'));
     await tester.pumpAndSettle();
     expect(find.text('Upload'), findsOneWidget);
     expect(selected, provider.activeTheme.styles.first);

@@ -1,15 +1,10 @@
 import 'package:aiphotokit/data/image_service.dart';
 import 'package:aiphotokit/data/result_image.dart';
-import 'package:aiphotokit/data/style_model.dart';
-import 'package:aiphotokit/data/theme_model.dart';
-import 'package:aiphotokit/themes/theme_provider.dart';
 import 'package:aiphotokit/ui/core/snackbar.dart';
 import 'package:aiphotokit/ui/home/view_model/home_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 class PreviewWidget extends StatefulWidget {
@@ -85,19 +80,6 @@ class _PreviewWidgetState extends State<PreviewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // final provider = context.read<ThemeProvider>();
-    // ThemeModel? theme;
-    // StyleModel? style;
-    // for (final candidate in provider.themes) {
-    //   if (candidate.id == widget.image.themeId) {
-    //     theme = candidate;
-    //     for (final item in candidate.styles) {
-    //       if (item.id == widget.image.styleId) style = item;
-    //     }
-    //     break;
-    //   }
-    // }
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Result'),

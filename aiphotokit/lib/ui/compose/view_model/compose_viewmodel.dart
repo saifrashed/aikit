@@ -9,7 +9,6 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 class ComposeViewmodel extends ChangeNotifier {
   ComposeViewmodel({
     required ImageService imageService,
-    required this.themes,
     StyleModel? initialStyle,
     this.theme,
   }) : _imageService = imageService,
@@ -18,7 +17,6 @@ class ComposeViewmodel extends ChangeNotifier {
   final ImageService _imageService;
   ImageService get imageService => _imageService;
 
-  final List<ThemeModel> themes;
   final ThemeModel? theme;
 
   // Balance
@@ -35,16 +33,6 @@ class ComposeViewmodel extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Custom prompt
-  String? _customPrompt;
-  String? get customPrompt => _customPrompt;
-
-  set customPrompt(String? value) {
-    if (_customPrompt == value) return;
-    _customPrompt = value;
-    notifyListeners();
-  }
-
   // Is Loading
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -56,8 +44,8 @@ class ComposeViewmodel extends ChangeNotifier {
   }
 
   Future<bool> submit(
-    String prompt, {
-    File? file,
+    String prompt,
+    File file, {
     String? themeId,
     String? styleId,
   }) async {
@@ -66,22 +54,13 @@ class ComposeViewmodel extends ChangeNotifier {
     try {
       final isFree = await imageService.isFreeAvailable();
       if (!isFree && await getBalance() <= 0) return false;
-      if (file == null) {
-        await imageService.generate(
-          prompt,
-          isFree: isFree,
-          themeId: themeId,
-          styleId: styleId,
-        );
-      } else {
-        await imageService.edit(
-          file,
-          prompt,
-          isFree: isFree,
-          themeId: themeId,
-          styleId: styleId,
-        );
-      }
+      await imageService.edit(
+        file,
+        prompt,
+        isFree: isFree,
+        themeId: themeId,
+        styleId: styleId,
+      );
       return true;
     } finally {
       isLoading = false;

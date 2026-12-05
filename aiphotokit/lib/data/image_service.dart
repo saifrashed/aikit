@@ -105,25 +105,6 @@ class ImageService {
     }
   }
 
-  Future<String> generate(
-    String prompt, {
-    required bool isFree,
-    String? themeId,
-    String? styleId,
-  }) => _runGeneration(
-    isFree: isFree,
-    themeId: themeId,
-    styleId: styleId,
-    request:
-        () => _client.post(
-          Uri.parse(
-            'https://image-production-68ec.up.railway.app/api/image/create',
-          ),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'prompt': prompt}),
-        ),
-  );
-
   Future<String> edit(
     File file,
     String prompt, {
