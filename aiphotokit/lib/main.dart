@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:aiphotokit/config/dependencies.dart';
 import 'package:aiphotokit/config/router.dart';
+import 'package:aiphotokit/themes/theme_provider.dart';
+import 'package:go_router/go_router.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -26,47 +27,41 @@ void main() async {
 
   await dotenv.load(fileName: ".env");
   await initRevenueCat();
+  final themeProvider = await ThemeProvider.load();
 
-  runApp(MultiProvider(providers: defaultProviders, child: const MainApp()));
+  runApp(
+    MultiProvider(
+      providers: [
+        ...defaultProviders,
+        ChangeNotifierProvider.value(value: themeProvider),
+      ],
+      child: const MainApp(),
+    ),
+  );
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  late final GoRouter _router = router();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'AIPhotoKit',
-      theme: ThemeData(
-        scaffoldBackgroundColor: Color(0xFF141414),
-        textSelectionTheme: TextSelectionThemeData(
-          cursorColor: Colors.white,
-          selectionHandleColor: Colors.grey,
-          selectionColor: Colors.white.withValues(alpha: 0.2),
-        ),
-        appBarTheme: const AppBarTheme(
-          systemOverlayStyle: SystemUiOverlayStyle.light,
-          backgroundColor: Color(0xFF141414),
-        ),
-        highlightColor: Colors.transparent,
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        buttonTheme: const ButtonThemeData(
-          buttonColor: Color(0xFFd89c4c),
-          textTheme: ButtonTextTheme.primary,
-        ),
-        elevatedButtonTheme: const ElevatedButtonThemeData(
-          style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(Color(0xFFd89c4c)),
-            foregroundColor: WidgetStatePropertyAll(Colors.white),
-          ),
-        ),
-        floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: Color(0xFFd89c4c),
-          foregroundColor: Colors.white,
-        ),
-      ),
-      routerConfig: router(),
+      theme: context.read<ThemeProvider>().themeData,
+      routerConfig: _router,
     );
   }
 }

@@ -1,6 +1,6 @@
+import 'dart:async';
 import 'dart:io';
 
-import 'package:aiphotokit/ui/compose/widgets/selection_screen.dart';
 import 'package:aiphotokit/ui/core/fonts.dart';
 import 'package:aiphotokit/ui/core/snackbar.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +8,11 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aiphotokit/ui/compose/view_model/compose_viewmodel.dart';
 import 'package:aiphotokit/data/theme_model.dart';
+import 'package:aiphotokit/themes/theme_provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
+import 'package:provider/provider.dart';
 
 class ComposeScreen extends StatefulWidget {
   const ComposeScreen({super.key, required this.viewModel});
@@ -28,6 +30,8 @@ class ComposeScreenState extends State<ComposeScreen> {
 
   ThemeModel? selectedTheme;
   XFile? _selectedImage;
+  Timer? _loadingMessageTimer;
+  int _loadingMessageIndex = 0;
 
   late final TextEditingController _promptController;
 
@@ -51,6 +55,15 @@ class ComposeScreenState extends State<ComposeScreen> {
         TextPosition(offset: newText.length),
       );
     }
+    if (viewModel.isLoading && _loadingMessageTimer == null) {
+      _loadingMessageIndex = 0;
+      _loadingMessageTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+        if (mounted) setState(() => _loadingMessageIndex++);
+      });
+    } else if (!viewModel.isLoading) {
+      _loadingMessageTimer?.cancel();
+      _loadingMessageTimer = null;
+    }
   }
 
   Future<void> _pickImage(BuildContext context) async {
@@ -71,7 +84,6 @@ class ComposeScreenState extends State<ComposeScreen> {
   void _removeImage() {
     setState(() {
       _selectedImage = null;
-      viewModel.selectedStyle = null;
     });
   }
 
@@ -79,13 +91,36 @@ class ComposeScreenState extends State<ComposeScreen> {
     HapticFeedback.heavyImpact();
     final offerings = await Purchases.getOfferings();
     final offering = offerings.getOffering("credits");
+    if (offering == null) throw StateError('Credits offering unavailable');
     await RevenueCatUI.presentPaywall(offering: offering);
     await viewModel.getBalance();
+  }
+
+  Future<void> _submit(String prompt, bool usesStyle) async {
+    final theme = viewModel.theme;
+    try {
+      final generated = await viewModel.submit(
+        prompt,
+        file: _selectedImage == null ? null : File(_selectedImage!.path),
+        themeId: usesStyle ? theme?.id : null,
+        styleId: usesStyle ? viewModel.selectedStyle?.id : null,
+      );
+      if (!mounted) return;
+      if (generated) {
+        context.go('/gallery');
+      } else {
+        await showPaywall();
+      }
+    } catch (error) {
+      debugPrint('Could not generate image: $error');
+      if (mounted) showSnackBar(context, error.toString());
+    }
   }
 
   @override
   void dispose() {
     viewModel.removeListener(_updateControllerFromViewModel);
+    _loadingMessageTimer?.cancel();
     _promptController.dispose();
     super.dispose();
   }
@@ -121,51 +156,6 @@ class ComposeScreenState extends State<ComposeScreen> {
                           }
                         },
               ),
-              actions: [
-                if (showStyleOption)
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: InkWell(
-                      onTap:
-                          viewModel.isLoading
-                              ? null
-                              : () {
-                                HapticFeedback.heavyImpact();
-
-                                if (viewModel.selectedStyle != null) {
-                                  viewModel.selectedStyle = null;
-                                } else {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder:
-                                          (context) => SelectionScreen(
-                                            viewModel: viewModel,
-                                          ),
-                                    ),
-                                  );
-                                }
-                              },
-                      child: Row(
-                        children: [
-                          Text(
-                            viewModel.selectedStyle != null
-                                ? viewModel.selectedStyle!.title
-                                : 'Apply a style',
-                            style: FontStyles.bodyMediumLight,
-                          ),
-                          const SizedBox(width: 4),
-                          Image.asset(
-                            viewModel.selectedStyle != null
-                                ? 'assets/remove-icon.png'
-                                : 'assets/add-icon.png',
-                            height: 32,
-                            width: 32,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
             ),
             body: SafeArea(
               child: GestureDetector(
@@ -200,7 +190,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                                       ),
                                       SizedBox(height: 10),
                                       Text(
-                                        "Upload to edit an image",
+                                        "Upload a photo",
                                         style: FontStyles.bodyMediumLight
                                             .copyWith(
                                               fontSize: 14,
@@ -211,6 +201,20 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   ),
                                 ),
                               ),
+                            if (_selectedImage == null) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                'Face clearly visible, good light. Couples and groups are welcome.',
+                                textAlign: TextAlign.center,
+                                style: FontStyles.bodyMediumLight,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                "We don't store your photos.",
+                                textAlign: TextAlign.center,
+                                style: FontStyles.bodyMediumLight,
+                              ),
+                            ],
                             if (_selectedImage != null)
                               Stack(
                                 children: [
@@ -355,22 +359,20 @@ class ComposeScreenState extends State<ComposeScreen> {
                                       return;
                                     }
 
-                                    if (viewModel.balance == 0) {
-                                      showPaywall();
+                                    if (viewModel.selectedStyle != null &&
+                                        _selectedImage == null) {
+                                      showSnackBar(
+                                        context,
+                                        'Please upload a photo first',
+                                      );
                                       return;
                                     }
 
-                                    if (_selectedImage == null) {
-                                      viewModel.generate(context, prompt);
-                                    }
-
-                                    if (_selectedImage != null) {
-                                      viewModel.edit(
-                                        context,
-                                        File(_selectedImage!.path),
-                                        prompt,
-                                      );
-                                    }
+                                    _submit(
+                                      prompt,
+                                      !hasCustomPrompt &&
+                                          viewModel.selectedStyle != null,
+                                    );
                                   },
                           style: ElevatedButton.styleFrom(
                             elevation: 8,
@@ -394,7 +396,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                                       ),
                                       const SizedBox(width: 12),
                                       Text(
-                                        'Generating...',
+                                        _loadingMessage(context),
                                         style: FontStyles.bodyMediumLight
                                             .copyWith(fontSize: 18),
                                       ),
@@ -427,5 +429,11 @@ class ComposeScreenState extends State<ComposeScreen> {
         );
       },
     );
+  }
+
+  String _loadingMessage(BuildContext context) {
+    final provider = context.read<ThemeProvider>();
+    final messages = (viewModel.theme ?? provider.activeTheme).loadingMessages;
+    return messages[_loadingMessageIndex % messages.length];
   }
 }

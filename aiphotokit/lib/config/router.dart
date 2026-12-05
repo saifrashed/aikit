@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aiphotokit/ui/compose/view_model/compose_viewmodel.dart';
 import 'package:aiphotokit/ui/compose/widgets/compose_screen.dart';
@@ -5,6 +6,9 @@ import 'package:aiphotokit/ui/home/view_model/home_viewmodel.dart';
 import 'package:aiphotokit/ui/home/widgets/home_screen.dart';
 import 'package:aiphotokit/ui/settings/view_models/settings_viewmodel.dart';
 import 'package:aiphotokit/ui/settings/widgets/settings_screen.dart';
+import 'package:aiphotokit/themes/theme_provider.dart';
+import 'package:aiphotokit/data/style_model.dart';
+import 'package:aiphotokit/ui/home/widgets/theme_home_screen.dart';
 import 'package:provider/provider.dart';
 
 GoRouter router() => GoRouter(
@@ -13,6 +17,11 @@ GoRouter router() => GoRouter(
   routes: [
     GoRoute(
       path: '/',
+      pageBuilder:
+          (context, state) => NoTransitionPage(child: const ThemeHomeScreen()),
+    ),
+    GoRoute(
+      path: '/gallery',
       pageBuilder:
           (context, state) => NoTransitionPage(
             child: HomeScreen(
@@ -23,9 +32,26 @@ GoRouter router() => GoRouter(
     GoRoute(
       path: '/compose',
       pageBuilder: (context, state) {
+        final provider = context.read<ThemeProvider>();
+        final style = state.extra as StyleModel?;
+        final theme =
+            provider.themes
+                .where((item) => item.styles.contains(style))
+                .firstOrNull;
         return NoTransitionPage(
-          child: ComposeScreen(
-            viewModel: ComposeViewmodel(imageService: context.read()),
+          child: Theme(
+            data:
+                theme == null
+                    ? provider.themeData
+                    : provider.themeDataFor(theme),
+            child: ComposeScreen(
+              viewModel: ComposeViewmodel(
+                imageService: context.read(),
+                themes: provider.themes,
+                initialStyle: style,
+                theme: theme,
+              ),
+            ),
           ),
         );
       },

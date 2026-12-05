@@ -38,10 +38,4 @@ flutter:
   assets:
     - .env
     - assets/
-    - assets/themes/
-    - assets/themes/female-hairstyles/
-    - assets/themes/male-hairstyles/
-    - assets/themes/facial-enhancements/
-    - assets/themes/natural-hair-color/
     - assets/themes/valentines-day/
-    - assets/themes/national-soccer/

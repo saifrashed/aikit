@@ -1,19 +1,20 @@
 class StyleModel {
-  String title;
-  String prompt;
-  String imageUrl;
-
-  StyleModel({
+  const StyleModel({
+    required this.id,
     required this.title,
     required this.prompt,
     required this.imageUrl,
   });
 
-  factory StyleModel.fromJson(Map<String, dynamic> json) {
-    return StyleModel(
-      title: json['title'],
-      prompt: json['prompt'],
-      imageUrl: json['image_url'],
-    );
-  }
+  final String id;
+  final String title;
+  final String prompt;
+  final String imageUrl;
+
+  factory StyleModel.fromJson(Map<String, dynamic> json) => StyleModel(
+    id: json['id'] as String,
+    title: json['title'] as String,
+    prompt: json['prompt'] as String,
+    imageUrl: json['image'] as String,
+  );
 }

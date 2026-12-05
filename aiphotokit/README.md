@@ -1,5 +1,29 @@
 # HijabAI Mobile App
 
+## Theme configuration
+
+Edit `assets/data.json` to add or change themes, style prompts, and palettes.
+Theme names, card titles, and loading messages are English text in the config.
+`activeTheme` can be a theme ID to feature it, or `null` to select
+seasonal themes by their inclusive `MM-DD` date ranges and priority. Ranges may
+cross the end of the year. Seasonal themes without dates remain available under
+More themes.
+`defaultPalette` controls the neutral Home, Results, and settings appearance;
+the chosen theme's palette is applied only during its creation flow.
+After changing the config schema, fully rebuild and restart the app so the
+installed iOS bundle contains the updated asset.
+
+Style and icon paths refer to bundled Flutter assets. Flutter requires asset
+directories to be declared in `pubspec.yaml`; add a directory there when
+providing artwork in a new directory. Missing example images currently display a
+placeholder.
+
+The first successful generation on an installation is free. Its exported preview
+is limited to 512 pixels on its longest side; subsequent generations require a
+credit. The entitlement and preview restriction are device-local: reinstalling
+the app can reset the flag, and the original remote URL is not protected by this
+client-side restriction. Older URL-only results have no recorded style.
+
 
 
 # Setup Authentication

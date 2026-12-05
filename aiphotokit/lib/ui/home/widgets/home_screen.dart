@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:aiphotokit/ui/core/fonts.dart';
+import 'package:aiphotokit/ui/core/home_header.dart';
 import 'package:aiphotokit/ui/home/view_model/home_viewmodel.dart';
 import 'package:aiphotokit/ui/home/widgets/preview_widget.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
-import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.viewModel});
@@ -24,94 +22,10 @@ class HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
-  Future<void> showPaywall() async {
-    HapticFeedback.heavyImpact();
-    final offerings = await Purchases.getOfferings();
-    final offering = offerings.getOffering("credits");
-    await RevenueCatUI.presentPaywall(offering: offering);
-    await viewModel.getBalance();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leadingWidth: 100,
-        leading: GestureDetector(
-          onTap: () async {
-            await showPaywall();
-          },
-          child: Padding(
-            padding: const EdgeInsets.only(left: 12),
-            child: Row(
-              children: [
-                Image.asset('assets/credit-icon.png', height: 24, width: 24),
-                const SizedBox(width: 6),
-                ListenableBuilder(
-                  listenable: viewModel,
-                  builder: (context, _) {
-                    if (viewModel.balance == null) {
-                      return const SizedBox(
-                        height: 16,
-                        width: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      );
-                    } else {
-                      return Text(
-                        viewModel.balance.toString(),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      );
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-        centerTitle: true,
-        title: Image.asset('assets/logo.png', height: 25),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings, color: Colors.white),
-            onPressed: () {
-              context.go('/settings');
-            },
-          ),
-        ],
-      ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: SizedBox(
-          width: double.infinity,
-          height: 75,
-          child: FloatingActionButton.extended(
-            onPressed: () {
-              HapticFeedback.heavyImpact();
-              context.go("/compose");
-            },
-            elevation: 8,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
-            label: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('Generate', style: FontStyles.bodyLargeLight),
-                const SizedBox(width: 12),
-                Image.asset('assets/arrow-icon.png', height: 32, width: 32),
-              ],
-            ),
-          ),
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      appBar: const HomeHeader(showResults: false),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListenableBuilder(
@@ -167,7 +81,7 @@ class HomeScreenState extends State<HomeScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.network(
-                        viewModel.images[index],
+                        viewModel.images[index].url,
                         fit: BoxFit.cover,
                         loadingBuilder: (context, child, loadingProgress) {
                           if (loadingProgress == null) return child;

@@ -1,360 +1,516 @@
 {
-    "themes": [
+  "activeTheme": null,
+  "defaultPalette": {
+    "primary": "#D89C4C",
+    "secondary": "#946B35",
+    "accent": "#F2C583",
+    "background": "#151315",
+    "card": "#252125",
+    "text": "#FFFFFF"
+  },
+  "themes": [
+    {
+      "id": "birthday",
+      "name": "Birthday",
+      "season": "evergreen",
+      "priority": 0,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/birthday/cover.jpeg",
+      "cards": [
         {
-            "title": "Female hairstyles",
-            "image_url": "assets/themes/female-hairstyles/cover.jpeg",
-            "styles": [
-                {
-                    "title": "Bob cut",
-                    "image_url": "assets/themes/female-hairstyles/1-bob-cut.jpeg",
-                    "prompt": "make hairstyle into Bob Cut"
-                },
-                {
-                    "title": "Pixie Cut",
-                    "image_url": "assets/themes/female-hairstyles/2-pixie-cut.jpeg",
-                    "prompt": "make hairstyle into Pixie cut"
-                },
-                {
-                    "title": "Layered Hair",
-                    "image_url": "assets/themes/female-hairstyles/3-layered-hair.jpeg",
-                    "prompt": "make hairstyle into layered hair"
-                },
-                {
-                    "title": "Beach Waves",
-                    "image_url": "assets/themes/female-hairstyles/4-beach-waves.jpeg",
-                    "prompt": "make hairstyle into Beach Waves"
-                },
-                {
-                    "title": "Straight and Sleek",
-                    "image_url": "assets/themes/female-hairstyles/5-straight-and-sleek.jpeg",
-                    "prompt": "make hairstyle into straight and sleek"
-                },
-                {
-                    "title": "Braids",
-                    "image_url": "assets/themes/female-hairstyles/6-braids.jpeg",
-                    "prompt": "make hairstyle into braids"
-                },
-                {
-                    "title": "Ponytail",
-                    "image_url": "assets/themes/female-hairstyles/7-ponytail.jpeg",
-                    "prompt": "make hairstyle into ponytail"
-                },
-                {
-                    "title": "Updo",
-                    "image_url": "assets/themes/female-hairstyles/8-updo.jpeg",
-                    "prompt": "make hairstyle into updo"
-                },
-                {
-                    "title": "Curly Hair",
-                    "image_url": "assets/themes/female-hairstyles/9-curly-hair.jpeg",
-                    "prompt": "make hairstyle into curly hair"
-                },
-                {
-                    "title": "Half-Up, Half-Down",
-                    "image_url": "assets/themes/female-hairstyles/10-halfuphalfdown.jpeg",
-                    "prompt": "make hairstyle into Half-Up, Half-Down"
-                }
-            ]
+          "id": "balloons_and_confetti",
+          "title": "Balloons and confetti",
+          "image": "assets/themes/birthday/1-balloons-confetti.jpeg",
+          "prompt": "colorful balloons and falling confetti in the background"
         },
         {
-            "title": "Male hairstyles",
-            "image_url": "assets/themes/male-hairstyles/cover.jpeg",
-            "styles": [
-                {
-                    "title": "Buzz cut",
-                    "image_url": "assets/themes/male-hairstyles/1-buzzcut.jpeg",
-                    "prompt": "make hairstyle into Buzz cut with fade"
-                },
-                {
-                    "title": "Crew Cut",
-                    "image_url": "assets/themes/male-hairstyles/2-crewcut.jpeg",
-                    "prompt": "make hairstyle into Crew Cut with fade"
-                },
-                {
-                    "title": "Undercut",
-                    "image_url": "assets/themes/male-hairstyles/3-undercut.jpeg",
-                    "prompt": "make hairstyle into Undercut"
-                },
-                {
-                    "title": "Pompadour",
-                    "image_url": "assets/themes/male-hairstyles/4-pompadour.jpeg",
-                    "prompt": "make hairstyle into Pompadour"
-                },
-                {
-                    "title": "Side Part",
-                    "image_url": "assets/themes/male-hairstyles/5-sidepart.jpeg",
-                    "prompt": "make hairstyle into Side Part"
-                },
-                {
-                    "title": "Quiff",
-                    "image_url": "assets/themes/male-hairstyles/6-quiff.jpeg",
-                    "prompt": "make hairstyle into Quiff"
-                },
-                {
-                    "title": "Fade Cut",
-                    "image_url": "assets/themes/male-hairstyles/7-fadecut.jpeg",
-                    "prompt": "make hairstyle into Fade Cut"
-                },
-                {
-                    "title": "Textured Crop",
-                    "image_url": "assets/themes/male-hairstyles/8-texturedcrop.jpeg",
-                    "prompt": "make hairstyle into Textured Crop"
-                },
-                {
-                    "title": "Man Bun",
-                    "image_url": "assets/themes/male-hairstyles/9-manbun.jpeg",
-                    "prompt": "make hairstyle into Man Bun"
-                },
-                {
-                    "title": "Long Layers",
-                    "image_url": "assets/themes/male-hairstyles/10-longlayers.jpeg",
-                    "prompt": "make hairstyle into Long Layers"
-                }
-            ]
+          "id": "birthday_cake",
+          "title": "Birthday cake",
+          "image": "assets/themes/birthday/2-birthday-cake.jpeg",
+          "prompt": "holding a birthday cake with lit candles"
         },
         {
-            "title": "Facial enhancements",
-            "image_url": "assets/themes/facial-enhancements/cover.jpeg",
-            "styles": [
-                {
-                    "title": "Smoothen skin",
-                    "image_url": "assets/themes/facial-enhancements/1-smoothen-skin.jpeg",
-                    "prompt": "Smoothen skin"
-                },
-                {
-                    "title": "Full lips",
-                    "image_url": "assets/themes/facial-enhancements/2-bigger-lips.jpeg",
-                    "prompt": "make the lips bigger and thicker"
-                },
-                {
-                    "title": "Add freckles",
-                    "image_url": "assets/themes/facial-enhancements/3-add-freckles.jpeg",
-                    "prompt": "Add subtle freckles"
-                },
-                {
-                    "title": "Expressive eyes",
-                    "image_url": "assets/themes/facial-enhancements/4-eye-shape.jpeg",
-                    "prompt": "Improve eye shape"
-                },
-                {
-                    "title": "Symmetric face",
-                    "image_url": "assets/themes/facial-enhancements/5-symmetric-face.jpeg",
-                    "prompt": "make face more symmetric"
-                },
-                {
-                    "title": "Blushed cheeks",
-                    "image_url": "assets/themes/facial-enhancements/6-blushed-cheeks.jpeg",
-                    "prompt": "make cheeks slightly blushed"
-                },
-                {
-                    "title": "Whiten Teeth",
-                    "image_url": "assets/themes/facial-enhancements/7-whitenteeth.jpeg",
-                    "prompt": "whiten the teeth"
-                }
-            ]
+          "id": "party_hats",
+          "title": "Party hats",
+          "image": "assets/themes/birthday/3-party-hats.jpeg",
+          "prompt": "wearing party hats at a festive birthday party"
         },
         {
-            "title": "Natural hair colors",
-            "image_url": "assets/themes/natural-hair-color/cover.jpeg",
-            "styles": [
-                {
-                    "title": "Black",
-                    "image_url": "assets/themes/natural-hair-color/1-black-hair.jpeg",
-                    "prompt": "change hair color to black"
-                },
-                {
-                    "title": "Dark brown",
-                    "image_url": "assets/themes/natural-hair-color/2-dark-brown.jpeg",
-                    "prompt": "change hair color to dark brown"
-                },
-                {
-                    "title": "Medium brown",
-                    "image_url": "assets/themes/natural-hair-color/3-medium-brown.jpeg",
-                    "prompt": "change hair color to medium brown"
-                },
-                {
-                    "title": "Light brown",
-                    "image_url": "assets/themes/natural-hair-color/4-light-brown.jpeg",
-                    "prompt": "change hair color to light brown"
-                },
-                {
-                    "title": "Blond",
-                    "image_url": "assets/themes/natural-hair-color/5-blonde.jpeg",
-                    "prompt": "change hair color to blonde"
-                },
-                {
-                    "title": "Red",
-                    "image_url": "assets/themes/natural-hair-color/6-red.jpeg",
-                    "prompt": "change hair color to natural red"
-                },
-                {
-                    "title": "White/gray",
-                    "image_url": "assets/themes/natural-hair-color/7-white.jpeg",
-                    "prompt": "change hair color to natural white/gray"
-                }
-            ]
-        },
-        {
-            "title": "Valentine's day",
-            "image_url": "assets/themes/valentines-day/cover.jpeg",
-            "styles": [
-                {
-                    "title": "Hearts in the background",
-                    "image_url": "assets/themes/valentines-day/1-hearts-in-background.jpeg",
-                    "prompt": "hearts in the background"
-                },
-                {
-                    "title": "Heart with hands",
-                    "image_url": "assets/themes/valentines-day/2-making-heart-with-hands.jpeg",
-                    "prompt": "couple making heart with hands"
-                },
-                {
-                    "title": "Silhouetted sunset",
-                    "image_url": "assets/themes/valentines-day/3-silhouetted-sunset.jpeg",
-                    "prompt": "silhouetted at sunset with pink/red sky"
-                },
-                {
-                    "title": "Pink background",
-                    "image_url": "assets/themes/valentines-day/4-pink-background-hearts.jpeg",
-                    "prompt": "pink background with hearts"
-                }
-            ]
-        },
-        {
-            "title": "National Football Supporter",
-            "image_url": "assets/themes/national-soccer/cover.jpeg",
-            "styles": [
-                {
-                    "title": "United States Supporter",
-                    "image_url": "assets/themes/national-soccer/image01.jpeg",
-                    "prompt": "Have person in United States soccer outfit"
-                },
-                {
-                    "title": "Brazil Supporter",
-                    "image_url": "assets/themes/national-soccer/image02.jpeg",
-                    "prompt": "Have person in Brazil soccer outfit"
-                },
-                {
-                    "title": "Mexico Supporter",
-                    "image_url": "assets/themes/national-soccer/image03.jpeg",
-                    "prompt": "Have person in Mexico soccer outfit"
-                },
-                {
-                    "title": "Japan Supporter",
-                    "image_url": "assets/themes/national-soccer/image04.jpeg",
-                    "prompt": "Have person in Japan soccer outfit"
-                },
-                {
-                    "title": "Iran Supporter",
-                    "image_url": "assets/themes/national-soccer/image05.jpeg",
-                    "prompt": "Have person in Iran soccer outfit"
-                },
-                {
-                    "title": "Germany Supporter",
-                    "image_url": "assets/themes/national-soccer/image06.jpeg",
-                    "prompt": "Have person in Germany soccer outfit"
-                },
-                {
-                    "title": "Colombia Supporter",
-                    "image_url": "assets/themes/national-soccer/image07.jpeg",
-                    "prompt": "Have person in Colombia soccer outfit"
-                },
-                {
-                    "title": "France Supporter",
-                    "image_url": "assets/themes/national-soccer/image08.jpeg",
-                    "prompt": "Have person in France soccer outfit"
-                },
-                {
-                    "title": "United Kingdom Supporter",
-                    "image_url": "assets/themes/national-soccer/image09.jpeg",
-                    "prompt": "Have person in United Kingdom soccer outfit"
-                },
-                {
-                    "title": "South Korea Supporter",
-                    "image_url": "assets/themes/national-soccer/image10.jpeg",
-                    "prompt": "Have person in South Korea soccer outfit"
-                },
-                {
-                    "title": "Egypt Supporter",
-                    "image_url": "assets/themes/national-soccer/image11.jpeg",
-                    "prompt": "Have person in Egypt soccer outfit"
-                },
-                {
-                    "title": "Argentina Supporter",
-                    "image_url": "assets/themes/national-soccer/image12.jpeg",
-                    "prompt": "Have person in Argentina soccer outfit"
-                },
-                {
-                    "title": "South Africa Supporter",
-                    "image_url": "assets/themes/national-soccer/image13.jpeg",
-                    "prompt": "Have person in South Africa soccer outfit"
-                },
-                {
-                    "title": "Spain Supporter",
-                    "image_url": "assets/themes/national-soccer/image14.jpeg",
-                    "prompt": "Have person in Spain soccer outfit"
-                },
-                {
-                    "title": "Canada Supporter",
-                    "image_url": "assets/themes/national-soccer/image15.jpeg",
-                    "prompt": "Have person in Canada soccer outfit"
-                },
-                {
-                    "title": "Morocco Supporter",
-                    "image_url": "assets/themes/national-soccer/image16.jpeg",
-                    "prompt": "Have person in Morocco soccer outfit"
-                },
-                {
-                    "title": "Australia Supporter",
-                    "image_url": "assets/themes/national-soccer/image17.jpeg",
-                    "prompt": "Have person in Australia soccer outfit"
-                },
-                {
-                    "title": "Ghana Supporter",
-                    "image_url": "assets/themes/national-soccer/image18.jpeg",
-                    "prompt": "Have person in Ghana soccer outfit"
-                },
-                {
-                    "title": "Ivory Coast Supporter",
-                    "image_url": "assets/themes/national-soccer/image19.jpeg",
-                    "prompt": "Have person in Ivory Coast soccer outfit"
-                },
-                {
-                    "title": "Netherlands Supporter",
-                    "image_url": "assets/themes/national-soccer/image20.jpeg",
-                    "prompt": "Have person in Netherlands soccer outfit"
-                },
-                {
-                    "title": "Senegal Supporter",
-                    "image_url": "assets/themes/national-soccer/image21.jpeg",
-                    "prompt": "Have person in Senegal soccer outfit"
-                },
-                {
-                    "title": "Uzbekistan Supporter",
-                    "image_url": "assets/themes/national-soccer/image22.jpeg",
-                    "prompt": "Have person in Uzbekistan soccer outfit"
-                },
-                {
-                    "title": "Saudi Arabia Supporter",
-                    "image_url": "assets/themes/national-soccer/image23.jpeg",
-                    "prompt": "Have person in Saudi Arabia soccer outfit"
-                },
-                {
-                    "title": "Belgium Supporter",
-                    "image_url": "assets/themes/national-soccer/image24.jpeg",
-                    "prompt": "Have person in Belgium soccer outfit"
-                },
-                {
-                    "title": "Portugal Supporter",
-                    "image_url": "assets/themes/national-soccer/image25.jpeg",
-                    "prompt": "Have person in Portugal soccer outfit"
-                },
-                {
-                    "title": "Jordan Supporter",
-                    "image_url": "assets/themes/national-soccer/image26.jpeg",
-                    "prompt": "Have person in Jordan soccer outfit"
-                }
-            ]
+          "id": "gift_unboxing",
+          "title": "Gift unboxing",
+          "image": "assets/themes/birthday/4-gift-unboxing.jpeg",
+          "prompt": "surrounded by wrapped gifts and ribbons, celebrating"
         }
-    ]
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "season": "seasonal",
+      "priority": 1,
+      "palette": {
+        "primary": "#CB4545",
+        "secondary": "#387859",
+        "accent": "#EBC77C",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/christmas/cover.jpeg",
+      "cards": [
+        {
+          "id": "christmas_tree",
+          "title": "Christmas tree",
+          "image": "assets/themes/christmas/1-christmas-tree.jpeg",
+          "prompt": "standing next to a decorated Christmas tree with warm lights"
+        },
+        {
+          "id": "santa_hat",
+          "title": "Santa hat",
+          "image": "assets/themes/christmas/2-santa-hat.jpeg",
+          "prompt": "wearing a Santa hat with festive decorations in the background"
+        },
+        {
+          "id": "snowy_winter",
+          "title": "Snowy winter",
+          "image": "assets/themes/christmas/3-snowy-winter.jpeg",
+          "prompt": "in a snowy winter landscape with falling snow"
+        },
+        {
+          "id": "cozy_fireplace",
+          "title": "Cozy fireplace",
+          "image": "assets/themes/christmas/4-cozy-fireplace.jpeg",
+          "prompt": "in cozy Christmas pajamas by a fireplace with stockings"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ],
+      "startDate": "11-15",
+      "endDate": "12-31"
+    },
+    {
+      "id": "easter",
+      "name": "Easter",
+      "season": "seasonal",
+      "priority": 2,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/easter/cover.jpeg",
+      "cards": [
+        {
+          "id": "easter_bunny",
+          "title": "Easter bunny",
+          "image": "assets/themes/easter/1-easter-bunny.jpeg",
+          "prompt": "with bunny ears in a spring garden"
+        },
+        {
+          "id": "egg_hunt",
+          "title": "Egg hunt",
+          "image": "assets/themes/easter/2-egg-hunt.jpeg",
+          "prompt": "hunting for colorful Easter eggs on a green lawn"
+        },
+        {
+          "id": "spring_flowers",
+          "title": "Spring flowers",
+          "image": "assets/themes/easter/3-spring-flowers.jpeg",
+          "prompt": "surrounded by tulips and spring flowers"
+        },
+        {
+          "id": "pastel_background",
+          "title": "Pastel background",
+          "image": "assets/themes/easter/4-pastel-background.jpeg",
+          "prompt": "pastel background with Easter eggs and flowers"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "fathers-day",
+      "name": "Father's Day",
+      "season": "seasonal",
+      "priority": 3,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/fathers-day/cover.jpeg",
+      "cards": [
+        {
+          "id": "best_dad_ever",
+          "title": "Best dad ever",
+          "image": "assets/themes/fathers-day/1-best-dad-ever.jpeg",
+          "prompt": "dad and child together with a best dad ever celebration"
+        },
+        {
+          "id": "barbecue",
+          "title": "Barbecue",
+          "image": "assets/themes/fathers-day/2-barbecue.jpeg",
+          "prompt": "dad grilling at a backyard barbecue, smiling"
+        },
+        {
+          "id": "fishing_trip",
+          "title": "Fishing trip",
+          "image": "assets/themes/fathers-day/3-fishing-trip.jpeg",
+          "prompt": "fishing together by a calm lake at sunrise"
+        },
+        {
+          "id": "dad_s_gifts",
+          "title": "Dad's gifts",
+          "image": "assets/themes/fathers-day/4-dads-gifts.jpeg",
+          "prompt": "dad opening Father's Day gifts and cards"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "halloween",
+      "name": "Halloween",
+      "season": "seasonal",
+      "priority": 4,
+      "palette": {
+        "primary": "#E88D38",
+        "secondary": "#7950A4",
+        "accent": "#F3B44E",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/halloween/cover.jpeg",
+      "cards": [
+        {
+          "id": "spooky_pumpkins",
+          "title": "Spooky pumpkins",
+          "image": "assets/themes/halloween/1-spooky-pumpkins.jpeg",
+          "prompt": "surrounded by glowing carved pumpkins"
+        },
+        {
+          "id": "haunted_house",
+          "title": "Haunted house",
+          "image": "assets/themes/halloween/2-haunted-house.jpeg",
+          "prompt": "in front of a haunted house at night with fog"
+        },
+        {
+          "id": "costume_party",
+          "title": "Costume party",
+          "image": "assets/themes/halloween/3-costume-party.jpeg",
+          "prompt": "dressed in a Halloween costume at a spooky party"
+        },
+        {
+          "id": "witch_and_wizard",
+          "title": "Witch and wizard",
+          "image": "assets/themes/halloween/4-witch-and-wizard.jpeg",
+          "prompt": "dressed as a witch or wizard with a moonlit sky"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ],
+      "startDate": "10-01",
+      "endDate": "10-31"
+    },
+    {
+      "id": "mothers-day",
+      "name": "Mother's Day",
+      "season": "seasonal",
+      "priority": 5,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/mothers-day/cover.jpeg",
+      "cards": [
+        {
+          "id": "flower_bouquet",
+          "title": "Flower bouquet",
+          "image": "assets/themes/mothers-day/1-flower-bouquet.jpeg",
+          "prompt": "mom holding a bouquet of fresh flowers"
+        },
+        {
+          "id": "mom_and_child",
+          "title": "Mom and child",
+          "image": "assets/themes/mothers-day/2-mom-and-child.jpeg",
+          "prompt": "mom and child hugging in a bright garden"
+        },
+        {
+          "id": "breakfast_in_bed",
+          "title": "Breakfast in bed",
+          "image": "assets/themes/mothers-day/3-breakfast-in-bed.jpeg",
+          "prompt": "mom enjoying breakfast in bed with flowers"
+        },
+        {
+          "id": "pastel_hearts",
+          "title": "Pastel hearts",
+          "image": "assets/themes/mothers-day/4-pastel-hearts.jpeg",
+          "prompt": "soft pastel background with hearts and flowers"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "Pets",
+      "season": "evergreen",
+      "priority": 6,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/pets/cover.jpeg",
+      "cards": [
+        {
+          "id": "pet_portrait",
+          "title": "Pet portrait",
+          "image": "assets/themes/pets/1-pet-portrait.jpeg",
+          "prompt": "professional studio portrait of the pet with soft lighting"
+        },
+        {
+          "id": "royal_pet",
+          "title": "Royal pet",
+          "image": "assets/themes/pets/2-royal-pet.jpeg",
+          "prompt": "pet dressed as royalty with a crown and velvet cape on a throne"
+        },
+        {
+          "id": "superhero_pet",
+          "title": "Superhero pet",
+          "image": "assets/themes/pets/3-superhero-pet.jpeg",
+          "prompt": "pet dressed as a superhero with a cape flying over a city"
+        },
+        {
+          "id": "cozy_at_home",
+          "title": "Cozy at home",
+          "image": "assets/themes/pets/4-cozy-at-home.jpeg",
+          "prompt": "pet wearing a cozy sweater on a soft blanket by a window"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "name": "Pregnancy",
+      "season": "evergreen",
+      "priority": 7,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/pregnancy/cover.jpeg",
+      "cards": [
+        {
+          "id": "maternity_portrait",
+          "title": "Maternity portrait",
+          "image": "assets/themes/pregnancy/1-maternity-portrait.jpeg",
+          "prompt": "elegant maternity portrait in soft natural light"
+        },
+        {
+          "id": "baby_announcement",
+          "title": "Baby announcement",
+          "image": "assets/themes/pregnancy/2-baby-announcement.jpeg",
+          "prompt": "pregnancy announcement with baby shoes and a sonogram"
+        },
+        {
+          "id": "golden_hour",
+          "title": "Golden hour",
+          "image": "assets/themes/pregnancy/3-golden-hour.jpeg",
+          "prompt": "standing in a field at golden hour, maternity photoshoot"
+        },
+        {
+          "id": "nursery",
+          "title": "Nursery",
+          "image": "assets/themes/pregnancy/4-nursery.jpeg",
+          "prompt": "in a cozy nursery with baby clothes and soft colors"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "season": "evergreen",
+      "priority": 8,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/professional/cover.jpeg",
+      "cards": [
+        {
+          "id": "corporate_headshot",
+          "title": "Corporate headshot",
+          "image": "assets/themes/professional/1-corporate-headshot.jpeg",
+          "prompt": "professional corporate headshot with neutral studio background"
+        },
+        {
+          "id": "modern_office",
+          "title": "Modern office",
+          "image": "assets/themes/professional/2-modern-office.jpeg",
+          "prompt": "in a bright modern office, business attire"
+        },
+        {
+          "id": "linkedin_profile",
+          "title": "LinkedIn profile",
+          "image": "assets/themes/professional/3-linkedin-profile.jpeg",
+          "prompt": "clean LinkedIn profile photo, friendly smile, blurred background"
+        },
+        {
+          "id": "creative_studio",
+          "title": "Creative studio",
+          "image": "assets/themes/professional/4-creative-studio.jpeg",
+          "prompt": "smart casual portrait in a creative studio"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ]
+    },
+    {
+      "id": "summer",
+      "name": "Summer",
+      "season": "seasonal",
+      "priority": 9,
+      "palette": {
+        "primary": "#D89C4C",
+        "secondary": "#946B35",
+        "accent": "#F2C583",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/summer/cover.jpeg",
+      "cards": [
+        {
+          "id": "beach_day",
+          "title": "Beach day",
+          "image": "assets/themes/summer/1-beach-day.jpeg",
+          "prompt": "on a sunny tropical beach with blue sea"
+        },
+        {
+          "id": "poolside",
+          "title": "Poolside",
+          "image": "assets/themes/summer/2-poolside.jpeg",
+          "prompt": "relaxing by a sparkling pool with sunglasses"
+        },
+        {
+          "id": "sunset_by_the_sea",
+          "title": "Sunset by the sea",
+          "image": "assets/themes/summer/3-sunset-by-the-sea.jpeg",
+          "prompt": "walking on the shore at sunset with a golden sky"
+        },
+        {
+          "id": "road_trip",
+          "title": "Road trip",
+          "image": "assets/themes/summer/4-road-trip.jpeg",
+          "prompt": "on a summer road trip with a convertible and open road"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ],
+      "startDate": "06-01",
+      "endDate": "08-31"
+    },
+    {
+      "id": "valentines-day",
+      "name": "Valentine's day",
+      "season": "seasonal",
+      "priority": 10,
+      "palette": {
+        "primary": "#E85D75",
+        "secondary": "#AD4969",
+        "accent": "#FFC0CB",
+        "background": "#151315",
+        "card": "#252125",
+        "text": "#FFFFFF"
+      },
+      "icon": "assets/themes/valentines-day/cover.jpeg",
+      "cards": [
+        {
+          "id": "hearts_in_the_background",
+          "title": "Hearts in the background",
+          "image": "assets/themes/valentines-day/1-hearts-in-background.jpeg",
+          "prompt": "hearts in the background"
+        },
+        {
+          "id": "heart_with_hands",
+          "title": "Heart with hands",
+          "image": "assets/themes/valentines-day/2-making-heart-with-hands.jpeg",
+          "prompt": "couple making heart with hands"
+        },
+        {
+          "id": "silhouetted_sunset",
+          "title": "Silhouetted sunset",
+          "image": "assets/themes/valentines-day/3-silhouetted-sunset.jpeg",
+          "prompt": "silhouetted at sunset with pink/red sky"
+        },
+        {
+          "id": "pink_background",
+          "title": "Pink background",
+          "image": "assets/themes/valentines-day/4-pink-background-hearts.jpeg",
+          "prompt": "pink background with hearts"
+        }
+      ],
+      "loadingMessages": [
+        "Creating magic...",
+        "Adding the finishing touches..."
+      ],
+      "startDate": "02-01",
+      "endDate": "02-15"
+    }
+  ]
 }
