@@ -73,25 +73,61 @@
           "id": "christmas_tree",
           "title": "Christmas tree",
           "image": "assets/themes/christmas/1-christmas-tree.jpeg",
-          "prompt": "standing next to a decorated Christmas tree with warm lights"
+          "prompt": "standing in front of a large decorated Christmas tree with warm glowing lights and wrapped gifts, cozy living room"
         },
         {
-          "id": "santa_hat",
-          "title": "Santa hat",
-          "image": "assets/themes/christmas/2-santa-hat.jpeg",
-          "prompt": "wearing a Santa hat with festive decorations in the background"
+          "id": "santa_transformation",
+          "title": "Become Santa",
+          "image": "assets/themes/christmas/2-santa-transformation.jpeg",
+          "prompt": "dressed as Santa Claus with a red suit, white fluffy beard and Santa hat, laughing, festive background"
         },
         {
-          "id": "snowy_winter",
-          "title": "Snowy winter",
-          "image": "assets/themes/christmas/3-snowy-winter.jpeg",
-          "prompt": "in a snowy winter landscape with falling snow"
+          "id": "elf_transformation",
+          "title": "Santa's elf",
+          "image": "assets/themes/christmas/3-elf-transformation.jpeg",
+          "prompt": "dressed as a cheerful Christmas elf with pointed ears, green and red outfit and a bell hat, in Santa's workshop"
+        },
+        {
+          "id": "reindeer",
+          "title": "Reindeer",
+          "image": "assets/themes/christmas/4-reindeer.jpeg",
+          "prompt": "wearing reindeer antlers and a red nose, playful expression, snowy forest with string lights"
+        },
+        {
+          "id": "ugly_sweater_party",
+          "title": "Ugly sweater party",
+          "image": "assets/themes/christmas/5-ugly-sweater-party.jpeg",
+          "prompt": "wearing a funny colorful Christmas sweater at a festive party with lights and decorations, laughing"
         },
         {
           "id": "cozy_fireplace",
           "title": "Cozy fireplace",
-          "image": "assets/themes/christmas/4-cozy-fireplace.jpeg",
-          "prompt": "in cozy Christmas pajamas by a fireplace with stockings"
+          "image": "assets/themes/christmas/6-cozy-fireplace.jpeg",
+          "prompt": "in cozy Christmas pajamas by a fireplace with stockings, hot chocolate and a blanket, warm light"
+        },
+        {
+          "id": "snow_globe",
+          "title": "Snow globe",
+          "image": "assets/themes/christmas/7-snow-globe.jpeg",
+          "prompt": "inside a magical snow globe with falling snow, tiny village and glowing lights, cinematic"
+        },
+        {
+          "id": "christmas_card_portrait",
+          "title": "Christmas card",
+          "image": "assets/themes/christmas/8-christmas-card-portrait.jpeg",
+          "prompt": "professional Christmas card portrait with red and green decor, ornaments, soft studio lighting, space for greeting text"
+        },
+        {
+          "id": "north_pole_sleigh",
+          "title": "North Pole sleigh",
+          "image": "assets/themes/christmas/9-north-pole-sleigh.jpeg",
+          "prompt": "sitting in Santa's sleigh above snowy rooftops under a starry night sky, glowing aurora"
+        },
+        {
+          "id": "pet_christmas",
+          "title": "Pet Christmas",
+          "image": "assets/themes/christmas/10-pet-christmas.jpeg",
+          "prompt": "pet wearing a Santa hat or reindeer antlers, sitting by a Christmas tree with presents"
         }
       ],
       "loadingMessages": [
@@ -100,188 +136,6 @@
       ],
       "startDate": "11-15",
       "endDate": "12-31"
-    },
-    {
-      "id": "easter",
-      "name": "Easter",
-      "season": "seasonal",
-      "priority": 2,
-      "palette": {
-        "primary": "#D89C4C",
-        "secondary": "#946B35",
-        "accent": "#F2C583",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/easter/cover.jpeg",
-      "cards": [
-        {
-          "id": "easter_bunny",
-          "title": "Easter bunny",
-          "image": "assets/themes/easter/1-easter-bunny.jpeg",
-          "prompt": "with bunny ears in a spring garden"
-        },
-        {
-          "id": "egg_hunt",
-          "title": "Egg hunt",
-          "image": "assets/themes/easter/2-egg-hunt.jpeg",
-          "prompt": "hunting for colorful Easter eggs on a green lawn"
-        },
-        {
-          "id": "spring_flowers",
-          "title": "Spring flowers",
-          "image": "assets/themes/easter/3-spring-flowers.jpeg",
-          "prompt": "surrounded by tulips and spring flowers"
-        },
-        {
-          "id": "pastel_background",
-          "title": "Pastel background",
-          "image": "assets/themes/easter/4-pastel-background.jpeg",
-          "prompt": "pastel background with Easter eggs and flowers"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ]
-    },
-    {
-      "id": "fathers-day",
-      "name": "Father's Day",
-      "season": "seasonal",
-      "priority": 3,
-      "palette": {
-        "primary": "#D89C4C",
-        "secondary": "#946B35",
-        "accent": "#F2C583",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/fathers-day/cover.jpeg",
-      "cards": [
-        {
-          "id": "best_dad_ever",
-          "title": "Best dad ever",
-          "image": "assets/themes/fathers-day/1-best-dad-ever.jpeg",
-          "prompt": "dad and child together with a best dad ever celebration"
-        },
-        {
-          "id": "barbecue",
-          "title": "Barbecue",
-          "image": "assets/themes/fathers-day/2-barbecue.jpeg",
-          "prompt": "dad grilling at a backyard barbecue, smiling"
-        },
-        {
-          "id": "fishing_trip",
-          "title": "Fishing trip",
-          "image": "assets/themes/fathers-day/3-fishing-trip.jpeg",
-          "prompt": "fishing together by a calm lake at sunrise"
-        },
-        {
-          "id": "dad_s_gifts",
-          "title": "Dad's gifts",
-          "image": "assets/themes/fathers-day/4-dads-gifts.jpeg",
-          "prompt": "dad opening Father's Day gifts and cards"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ]
-    },
-    {
-      "id": "halloween",
-      "name": "Halloween",
-      "season": "seasonal",
-      "priority": 4,
-      "palette": {
-        "primary": "#E88D38",
-        "secondary": "#7950A4",
-        "accent": "#F3B44E",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/halloween/cover.jpeg",
-      "cards": [
-        {
-          "id": "spooky_pumpkins",
-          "title": "Spooky pumpkins",
-          "image": "assets/themes/halloween/1-spooky-pumpkins.jpeg",
-          "prompt": "surrounded by glowing carved pumpkins"
-        },
-        {
-          "id": "haunted_house",
-          "title": "Haunted house",
-          "image": "assets/themes/halloween/2-haunted-house.jpeg",
-          "prompt": "in front of a haunted house at night with fog"
-        },
-        {
-          "id": "costume_party",
-          "title": "Costume party",
-          "image": "assets/themes/halloween/3-costume-party.jpeg",
-          "prompt": "dressed in a Halloween costume at a spooky party"
-        },
-        {
-          "id": "witch_and_wizard",
-          "title": "Witch and wizard",
-          "image": "assets/themes/halloween/4-witch-and-wizard.jpeg",
-          "prompt": "dressed as a witch or wizard with a moonlit sky"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ],
-      "startDate": "10-01",
-      "endDate": "10-31"
-    },
-    {
-      "id": "mothers-day",
-      "name": "Mother's Day",
-      "season": "seasonal",
-      "priority": 5,
-      "palette": {
-        "primary": "#D89C4C",
-        "secondary": "#946B35",
-        "accent": "#F2C583",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/mothers-day/cover.jpeg",
-      "cards": [
-        {
-          "id": "flower_bouquet",
-          "title": "Flower bouquet",
-          "image": "assets/themes/mothers-day/1-flower-bouquet.jpeg",
-          "prompt": "mom holding a bouquet of fresh flowers"
-        },
-        {
-          "id": "mom_and_child",
-          "title": "Mom and child",
-          "image": "assets/themes/mothers-day/2-mom-and-child.jpeg",
-          "prompt": "mom and child hugging in a bright garden"
-        },
-        {
-          "id": "breakfast_in_bed",
-          "title": "Breakfast in bed",
-          "image": "assets/themes/mothers-day/3-breakfast-in-bed.jpeg",
-          "prompt": "mom enjoying breakfast in bed with flowers"
-        },
-        {
-          "id": "pastel_hearts",
-          "title": "Pastel hearts",
-          "image": "assets/themes/mothers-day/4-pastel-hearts.jpeg",
-          "prompt": "soft pastel background with hearts and flowers"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ]
     },
     {
       "id": "pets",
@@ -321,51 +175,6 @@
           "title": "Cozy at home",
           "image": "assets/themes/pets/4-cozy-at-home.jpeg",
           "prompt": "pet wearing a cozy sweater on a soft blanket by a window"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ]
-    },
-    {
-      "id": "pregnancy",
-      "name": "Pregnancy",
-      "season": "evergreen",
-      "priority": 7,
-      "palette": {
-        "primary": "#D89C4C",
-        "secondary": "#946B35",
-        "accent": "#F2C583",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/pregnancy/cover.jpeg",
-      "cards": [
-        {
-          "id": "maternity_portrait",
-          "title": "Maternity portrait",
-          "image": "assets/themes/pregnancy/1-maternity-portrait.jpeg",
-          "prompt": "elegant maternity portrait in soft natural light"
-        },
-        {
-          "id": "baby_announcement",
-          "title": "Baby announcement",
-          "image": "assets/themes/pregnancy/2-baby-announcement.jpeg",
-          "prompt": "pregnancy announcement with baby shoes and a sonogram"
-        },
-        {
-          "id": "golden_hour",
-          "title": "Golden hour",
-          "image": "assets/themes/pregnancy/3-golden-hour.jpeg",
-          "prompt": "standing in a field at golden hour, maternity photoshoot"
-        },
-        {
-          "id": "nursery",
-          "title": "Nursery",
-          "image": "assets/themes/pregnancy/4-nursery.jpeg",
-          "prompt": "in a cozy nursery with baby clothes and soft colors"
         }
       ],
       "loadingMessages": [
@@ -419,53 +228,6 @@
       ]
     },
     {
-      "id": "summer",
-      "name": "Summer",
-      "season": "seasonal",
-      "priority": 9,
-      "palette": {
-        "primary": "#D89C4C",
-        "secondary": "#946B35",
-        "accent": "#F2C583",
-        "background": "#151315",
-        "card": "#252125",
-        "text": "#FFFFFF"
-      },
-      "icon": "assets/themes/summer/cover.jpeg",
-      "cards": [
-        {
-          "id": "beach_day",
-          "title": "Beach day",
-          "image": "assets/themes/summer/1-beach-day.jpeg",
-          "prompt": "on a sunny tropical beach with blue sea"
-        },
-        {
-          "id": "poolside",
-          "title": "Poolside",
-          "image": "assets/themes/summer/2-poolside.jpeg",
-          "prompt": "relaxing by a sparkling pool with sunglasses"
-        },
-        {
-          "id": "sunset_by_the_sea",
-          "title": "Sunset by the sea",
-          "image": "assets/themes/summer/3-sunset-by-the-sea.jpeg",
-          "prompt": "walking on the shore at sunset with a golden sky"
-        },
-        {
-          "id": "road_trip",
-          "title": "Road trip",
-          "image": "assets/themes/summer/4-road-trip.jpeg",
-          "prompt": "on a summer road trip with a convertible and open road"
-        }
-      ],
-      "loadingMessages": [
-        "Creating magic...",
-        "Adding the finishing touches..."
-      ],
-      "startDate": "06-01",
-      "endDate": "08-31"
-    },
-    {
       "id": "valentines-day",
       "name": "Valentine's day",
       "season": "seasonal",
@@ -481,28 +243,64 @@
       "icon": "assets/themes/valentines-day/cover.jpeg",
       "cards": [
         {
-          "id": "hearts_in_the_background",
-          "title": "Hearts background",
-          "image": "assets/themes/valentines-day/1-hearts-in-background.jpeg",
-          "prompt": "hearts in the background"
+          "id": "paris_eiffel_tower",
+          "title": "Paris at night",
+          "image": "assets/themes/valentines-day/1-paris-eiffel-tower.jpeg",
+          "prompt": "romantic evening in Paris with the Eiffel Tower glowing in the background, warm street lights"
         },
         {
-          "id": "heart_with_hands",
-          "title": "Heart with hands",
-          "image": "assets/themes/valentines-day/2-making-heart-with-hands.jpeg",
-          "prompt": "couple making heart with hands"
+          "id": "candlelit_dinner",
+          "title": "Candlelit dinner",
+          "image": "assets/themes/valentines-day/2-candlelit-dinner.jpeg",
+          "prompt": "sitting at an elegant candlelit dinner table with red roses and wine glasses, cozy restaurant"
         },
         {
-          "id": "silhouetted_sunset",
-          "title": "Silhouetted sunset",
-          "image": "assets/themes/valentines-day/3-silhouetted-sunset.jpeg",
-          "prompt": "silhouetted at sunset with pink/red sky"
+          "id": "cupid_wings",
+          "title": "Cupid",
+          "image": "assets/themes/valentines-day/3-cupid-wings.jpeg",
+          "prompt": "dressed as cupid with white feathered wings and a golden bow, soft glowing clouds"
         },
         {
-          "id": "pink_background",
-          "title": "Pink background",
-          "image": "assets/themes/valentines-day/4-pink-background-hearts.jpeg",
-          "prompt": "pink background with hearts"
+          "id": "field_of_roses",
+          "title": "Field of roses",
+          "image": "assets/themes/valentines-day/4-field-of-roses.jpeg",
+          "prompt": "standing in a field of red roses at golden hour, dreamy soft light"
+        },
+        {
+          "id": "rose_petals_rain",
+          "title": "Rose petal rain",
+          "image": "assets/themes/valentines-day/5-rose-petals-rain.jpeg",
+          "prompt": "red rose petals falling around them, cinematic romantic lighting, dark elegant background"
+        },
+        {
+          "id": "vintage_love_card",
+          "title": "Vintage love card",
+          "image": "assets/themes/valentines-day/6-vintage-love-card.jpeg",
+          "prompt": "retro 1950s Valentine's card illustration style with hearts, ribbons and pastel colors"
+        },
+        {
+          "id": "movie_poster_romance",
+          "title": "Romance movie poster",
+          "image": "assets/themes/valentines-day/7-movie-poster-romance.jpeg",
+          "prompt": "cinematic romantic movie poster style, dramatic lighting, city lights bokeh"
+        },
+        {
+          "id": "galentines_party",
+          "title": "Galentine's",
+          "image": "assets/themes/valentines-day/8-galentines-party.jpeg",
+          "prompt": "friends celebrating together with pink balloons, heart confetti and champagne"
+        },
+        {
+          "id": "pet_valentine",
+          "title": "Pet Valentine",
+          "image": "assets/themes/valentines-day/9-pet-valentine.jpeg",
+          "prompt": "with a pet wearing a heart bow tie, surrounded by roses and chocolates"
+        },
+        {
+          "id": "self_love_portrait",
+          "title": "Self-love portrait",
+          "image": "assets/themes/valentines-day/10-self-love-portrait.jpeg",
+          "prompt": "solo glamour portrait with a bouquet of roses, soft pink studio lighting"
         }
       ],
       "loadingMessages": [

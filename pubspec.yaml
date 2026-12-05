@@ -1,8 +1,8 @@
-name: aiphotokit
+name: aikit
 description: "AI Photo Editor"
 publish_to: 'none' 
 
-version: 1.0.0+5
+version: 1.0.0+6
 
 environment:
   sdk: ^3.7.2
@@ -37,4 +37,7 @@ flutter:
   assets:
     - .env
     - assets/
+    - assets/themes/professional/
+    - assets/themes/pets/
+    - assets/themes/birthday/
     - assets/themes/valentines-day/

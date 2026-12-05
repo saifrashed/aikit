@@ -130,7 +130,7 @@ class _PreviewWidgetState extends State<PreviewWidget> {
                   ),
                 ),
               ),
-              if (widget.image.isFree) const Text('Free preview'),
+              if (widget.image.isFree) const Text('Free preview (Low quality)'),
               const SizedBox(height: 12),
               Row(
                 children: [
