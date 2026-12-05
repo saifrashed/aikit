@@ -1,4 +1,5 @@
 import 'package:aiphotokit/ui/core/credit_balance_button.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,7 +27,9 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
           ),
           onPressed: () => context.go(showResults ? '/gallery' : '/'),
           icon: Icon(
-            showResults ? Icons.photo_library_outlined : Icons.home_outlined,
+            showResults
+                ? CupertinoIcons.photo_on_rectangle
+                : CupertinoIcons.house,
           ),
           label: Text(showResults ? 'Results' : 'Home'),
         ),
@@ -34,7 +37,7 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
         IconButton(
           tooltip: 'Settings',
           color: color,
-          icon: const Icon(Icons.settings_outlined),
+          icon: const Icon(CupertinoIcons.gear),
           onPressed: () => context.go('/settings'),
         ),
       ],

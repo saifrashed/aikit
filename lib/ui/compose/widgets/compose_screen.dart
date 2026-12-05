@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:aiphotokit/ui/core/fonts.dart';
 import 'package:aiphotokit/ui/core/snackbar.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -126,7 +127,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                 ),
               ),
               leading: IconButton(
-                icon: Icon(Icons.arrow_back, color: scheme.onSurface),
+                icon: Icon(CupertinoIcons.back, color: scheme.onSurface),
                 onPressed:
                     viewModel.isLoading
                         ? null
@@ -162,10 +163,10 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Image.asset(
-                                        'assets/upload-icon.png',
-                                        height: 50,
-                                        width: 50,
+                                      Icon(
+                                        CupertinoIcons.cloud_upload,
+                                        size: 50,
+                                        color: scheme.primary,
                                       ),
                                       SizedBox(height: 10),
                                       Text(
@@ -215,7 +216,7 @@ class ComposeScreenState extends State<ComposeScreen> {
                                         radius: 20,
                                         backgroundColor: Colors.black54,
                                         child: Icon(
-                                          Icons.close,
+                                          CupertinoIcons.xmark,
                                           size: 24,
                                           color: Colors.white,
                                         ),
@@ -311,10 +312,9 @@ class ComposeScreenState extends State<ComposeScreen> {
                                   : Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Image.asset(
-                                        'assets/generate-icon.png',
-                                        height: 32,
-                                        width: 32,
+                                      Icon(
+                                        CupertinoIcons.sparkles,
+                                        size: 28,
                                         color: scheme.onPrimary,
                                       ),
                                       const SizedBox(width: 12),

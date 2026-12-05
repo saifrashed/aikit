@@ -1,6 +1,7 @@
 import 'package:aiphotokit/data/theme_model.dart';
 import 'package:aiphotokit/themes/theme_provider.dart';
 import 'package:aiphotokit/ui/core/home_header.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -108,7 +109,7 @@ class ThemeHomeScreen extends StatelessWidget {
                                       context,
                                     ).extension<AppColors>()!.card,
                                 child: const Icon(
-                                  Icons.photo_outlined,
+                                  CupertinoIcons.photo,
                                   size: 48,
                                 ),
                               ),

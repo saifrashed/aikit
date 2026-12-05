@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -34,9 +35,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(CupertinoIcons.back),
           onPressed: () {
             HapticFeedback.heavyImpact();
             context.go("/");
@@ -49,7 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           ListTile(
             title: Text('Restore Purchases', style: FontStyles.bodyMediumLight),
-            trailing: const Icon(Icons.restore),
+            trailing: const Icon(CupertinoIcons.arrow_counterclockwise),
             onTap: () async {
               try {
                 await Purchases.restorePurchases();
@@ -68,7 +68,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           ListTile(
             title: Text('Terms of Service', style: FontStyles.bodyMediumLight),
-            trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+            trailing: const Icon(CupertinoIcons.chevron_forward),
             onTap: () {
               HapticFeedback.mediumImpact();
               _launchURL('https://saifrashed.com/terms-and-privacy.pdf');
@@ -76,7 +76,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           ListTile(
             title: Text('Privacy Policy', style: FontStyles.bodyMediumLight),
-            trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+            trailing: const Icon(CupertinoIcons.chevron_forward),
             onTap: () {
               HapticFeedback.mediumImpact();
               _launchURL('https://saifrashed.com/terms-and-privacy.pdf');
@@ -86,10 +86,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.only(top: 20, bottom: 20),
             child: Center(
               child: Text(
-                'AIPhotoKit 1.0.0',
+                'AIKit 1.0.0',
                 style: TextStyle(
                   fontSize: 16,
-                  color: Colors.white.withValues(alpha: 0.5),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.5),
                 ),
               ),
             ),

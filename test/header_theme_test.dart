@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
+
 import 'package:aiphotokit/data/image_service.dart';
 import 'package:aiphotokit/main.dart';
 import 'package:aiphotokit/themes/theme_provider.dart';
@@ -72,7 +74,7 @@ void main() {
       expect(find.image(const AssetImage('assets/logo.png')), findsOneWidget);
       expect(find.text('3'), findsOneWidget);
       expect(find.text(toggle), findsOneWidget);
-      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+      expect(find.byIcon(CupertinoIcons.gear), findsOneWidget);
       final logo = tester.getRect(
         find.image(const AssetImage('assets/logo.png')),
       );
@@ -135,7 +137,7 @@ void main() {
       Theme.of(resultsContext).colorScheme.primary,
       themes.defaultPalette.primary,
     );
-    await tester.tap(find.byIcon(Icons.broken_image_rounded));
+    await tester.tap(find.byIcon(CupertinoIcons.exclamationmark_triangle));
     await tester.pumpAndSettle();
     expect(
       Theme.of(tester.element(find.byType(PreviewWidget))).colorScheme.primary,
@@ -155,7 +157,7 @@ void main() {
     );
     await tester.tap(find.text('Hearts background'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byIcon(CupertinoIcons.back));
     await tester.pumpAndSettle();
     expectHeader('Results');
     expect(

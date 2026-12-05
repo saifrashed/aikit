@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:aiphotokit/ui/core/fonts.dart';
@@ -36,7 +37,11 @@ class HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.camera, size: 64, color: Colors.grey),
+                    const Icon(
+                      CupertinoIcons.camera,
+                      size: 64,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'Start by selecting an image',
@@ -102,7 +107,7 @@ class HomeScreenState extends State<HomeScreen> {
                             color: Colors.grey[200],
                             child: const Center(
                               child: Icon(
-                                Icons.broken_image_rounded,
+                                CupertinoIcons.exclamationmark_triangle,
                                 size: 48,
                                 color: Colors.grey,
                               ),

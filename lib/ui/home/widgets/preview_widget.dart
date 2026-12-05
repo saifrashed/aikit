@@ -2,6 +2,7 @@ import 'package:aiphotokit/data/image_service.dart';
 import 'package:aiphotokit/data/result_image.dart';
 import 'package:aiphotokit/ui/core/snackbar.dart';
 import 'package:aiphotokit/ui/home/view_model/home_viewmodel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -87,7 +88,7 @@ class _PreviewWidgetState extends State<PreviewWidget> {
           IconButton(
             tooltip: 'Remove from Results',
             onPressed: _busy ? null : _delete,
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(CupertinoIcons.trash),
           ),
         ],
       ),
@@ -136,7 +137,7 @@ class _PreviewWidgetState extends State<PreviewWidget> {
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: _busy ? null : _share,
-                      icon: const Icon(Icons.share_outlined),
+                      icon: const Icon(CupertinoIcons.share),
                       label: const Text('Share'),
                     ),
                   ),
@@ -144,7 +145,7 @@ class _PreviewWidgetState extends State<PreviewWidget> {
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: _busy ? null : _save,
-                      icon: const Icon(Icons.download_outlined),
+                      icon: const Icon(CupertinoIcons.arrow_down_to_line),
                       label: const Text('Save'),
                     ),
                   ),
