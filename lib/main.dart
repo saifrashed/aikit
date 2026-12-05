@@ -59,7 +59,7 @@ class _MainAppState extends State<MainApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'AIPhotoKit',
+      title: 'AIKit',
       theme: context.read<ThemeProvider>().themeData,
       routerConfig: _router,
     );

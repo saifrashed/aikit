@@ -87,7 +87,13 @@ class ThemeHomeScreen extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(20),
                   onTap: () {
-                    context.go('/compose', extra: item.style);
+                    context.go(
+                      '/style-preview',
+                      extra: {
+                        'style': item.style,
+                        'themeId': item.theme.id,
+                      },
+                    );
                   },
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),

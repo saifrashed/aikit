@@ -18,7 +18,10 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       centerTitle: false,
       titleSpacing: 16,
-      title: Image.asset('assets/logo.png', height: 25),
+      title: GestureDetector(
+        onTap: () => context.go('/'),
+        child: Image.asset('assets/launch-icon.png', height: 40),
+      ),
       actions: [
         TextButton.icon(
           style: TextButton.styleFrom(
