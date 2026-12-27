@@ -86,7 +86,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.only(top: 20, bottom: 20),
             child: Center(
               child: Text(
-                'AIKit 1.0.0',
+                'AIKit 1.1.0',
                 style: TextStyle(
                   fontSize: 16,
                   color: Theme.of(
